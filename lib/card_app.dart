@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class CardApp extends StatelessWidget {
   const CardApp({super.key});
@@ -40,16 +41,16 @@ class CardApp extends StatelessWidget {
 
             Text("Name", style: TextStyle(fontSize: 20, color: Colors.white)),
 
-            
             Text(
               "Mohamed Abdi Hassan",
-              style: TextStyle(
-                fontSize: 26,
+              style: GoogleFonts.rubikScribble(
+                fontSize: 50,
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
+                // fontFamily: "DancingScript",
               ),
             ),
-            SizedBox(height:20 ,),
+            SizedBox(height: 20),
             Text("Work", style: TextStyle(fontSize: 20, color: Colors.white)),
             Text(
               "Graphic desiner",
@@ -60,12 +61,12 @@ class CardApp extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height:20 ,),
-             Text("Email", style: TextStyle(fontSize: 20, color: Colors.white)),
+            SizedBox(height: 20),
+            Text("Email", style: TextStyle(fontSize: 20, color: Colors.white)),
             Row(
               children: [
-                Icon(Icons.email,color: Colors.white,),
-                SizedBox(width: 20,),
+                Icon(Icons.email, color: Colors.white),
+                SizedBox(width: 20),
                 Text(
                   "ahmedmoha@gmail.com",
                   style: TextStyle(
@@ -77,12 +78,12 @@ class CardApp extends StatelessWidget {
               ],
             ),
 
-            SizedBox(height:20 ,),
-             Text("Phone", style: TextStyle(fontSize: 20, color: Colors.white)),
+            SizedBox(height: 20),
+            Text("Phone", style: TextStyle(fontSize: 20, color: Colors.white)),
             Row(
               children: [
-                Icon(Icons.phone,color: Colors.white,),
-                SizedBox(width: 20,),
+                Icon(Icons.phone, color: Colors.white),
+                SizedBox(width: 20),
                 Text(
                   "61XXXXXXXX",
                   style: TextStyle(
