@@ -1,9 +1,18 @@
-import 'package:ca_222/lesson%202/lesson_two.dart';
+import 'package:ca_222/contact.dart';
+import 'package:ca_222/lesson%203/lesson_three.dart';
+import 'package:ca_222/lesson%203/lesson_three_about.dart';
 import 'package:flutter/material.dart';
 
 void main() {
   runApp(
     // Home()
-    MaterialApp(home: CounterApp()),
+    MaterialApp(
+      initialRoute: '/',
+      routes: {
+        '/': (context) => lessonthree(),
+        '/about': (context) => lessonThreeAbout(),
+        '/contact':(context)=>Contact()
+      },
+    ),
   );
 }
