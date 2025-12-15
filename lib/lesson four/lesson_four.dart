@@ -36,63 +36,13 @@ class _LessonFourState extends State<LessonFour> {
       },
     ),
   )
-  ..loadRequest(Uri.parse('https://google.com'));
+  ..loadRequest(Uri.parse('https://youtube.com'));
   }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Lesson four")),
       body: WebViewWidget(controller: controller),
-      // body: Container(
-      //   color: Colors.orange,
-      //   margin: EdgeInsets.all(50),
-      //   child: Stack(
-      //     clipBehavior: Clip.none,
-      //     children: [
-      //       Positioned(
-      //         left: 55,
-      //         top: 55,
-      //         width: 200,
-      //         height: 200,
-      //         child: Container(
-      //           decoration: BoxDecoration(
-      //             color: Colors.brown,
-      //             borderRadius: BorderRadius.circular(20),
-      //             border: Border.all(color: Colors.white, width: 2),
-      //           ),
-      //         ),
-      //       ),
-      //       Positioned(
-      //         top: 75,
-      //         left: 75,
-      //         width: 200,
-      //         height: 200,
-      //         child: Container(
-      //           decoration: BoxDecoration(
-      //             color: Colors.deepOrange,
-      //             borderRadius: BorderRadius.circular(20),
-      //             border: Border.all(color: Colors.white, width: 2),
-      //           ),
-      //         ),
-      //       ),
-      //       Positioned(
-      //         bottom: 0,
-      //         right: -50,
-      //         width: 100,
-      //         height: 100,
-      //         child: Container(
-      //           decoration: BoxDecoration(
-      //             color: Colors.red,
-
-      //             shape: BoxShape.circle,
-      //             border: Border.all(color: Colors.white, width: 2),
-      //           ),
-      //         ),
-      //       ),
-      //     ],
-      //   ),
-      // ),
     );
   }
 }
