@@ -1,120 +1,220 @@
 import 'package:flutter/material.dart';
 
-class LessonSixscreen extends StatefulWidget {
-  const LessonSixscreen({super.key});
+enum Gender { male, female }
+
+class LessonSixScreen extends StatefulWidget {
+  const LessonSixScreen({super.key});
 
   @override
-  State<LessonSixscreen> createState() => _LessonSixscreenState();
+  State<LessonSixScreen> createState() => _LessonSixScreenState();
 }
 
-class _LessonSixscreenState extends State<LessonSixscreen> {
+class _LessonSixScreenState extends State<LessonSixScreen> {
   final nameController = TextEditingController();
   final phoneController = TextEditingController();
-  String phone = "";
-  bool isEnabled = false;
-  bool isChecked = false;
+
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  Gender _selectedGender = Gender.male;
+
+  DateTime selectedDate = DateTime.now();
+  TimeOfDay selectedTime = TimeOfDay.now();
+  List<String> interests = [
+    "Flutter Development",
+    "Web Development",
+    "UI/UX Design",
+    "Digital Marketing",
+  ];
+
+  List selectedInterests = [];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Lesson Six Screen")),
+      key: _scaffoldKey,
+      appBar: AppBar(
+        title: const Text(
+          "Registration Form",
+          style: TextStyle(color: Colors.white),
+        ),
+        backgroundColor: Colors.purple,
+      ),
       body: Column(
         children: [
+          SizedBox(height: 30),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: TextField(
               controller: nameController,
               decoration: InputDecoration(
-                hint: Text("Please enter your name"),
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.person),
+                hint: Text("Enter your name"),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),
-          SizedBox(height: 20),
+
+          SizedBox(height: 16),
+
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: TextField(
               controller: phoneController,
-              onChanged: (value) {
-                print("NAME VALUE: $value");
-                setState(() {
-                  phone = value;
-                });
-              },
-              keyboardType: TextInputType.phone,
+              keyboardType: TextInputType.multiline,
               decoration: InputDecoration(
-                hint: Text("Please enter your phone"),
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.call),
+                hint: Text("Enter your phone"),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),
-          Text("phone: ${phone}"),
+
+          SizedBox(height: 16),
+
+          Row(
+            children: [
+              Expanded(
+                child: RadioListTile(
+                  value: Gender.male,
+                  groupValue: _selectedGender,
+                  title: Text("Male"),
+                  onChanged: (value) {
+                    setState(() {
+                      _selectedGender = value!;
+                    });
+                  },
+                ),
+              ),
+              Expanded(
+                child: RadioListTile(
+                  value: Gender.female,
+                  groupValue: _selectedGender,
+
+                  title: Text("Female"),
+                  onChanged: (value) {
+                    setState(() {
+                      _selectedGender = value!;
+                    });
+                  },
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 16),
+          Container(
+            margin: EdgeInsets.only(left: 20),
+            alignment: Alignment.topLeft,
+            child: Text(
+              "Interests or Services",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+          SizedBox(height: 16),
+          ...interests.map((e) {
+            return CheckboxListTile(
+              value: selectedInterests.contains(e),
+              controlAffinity: ListTileControlAffinity.leading,
+              onChanged: (value) {
+                print("VALUE $value");
+                setState(() {
+                  if (value == true) {
+                    selectedInterests.add(e);
+                  } else {
+                    selectedInterests.remove(e);
+                  }
+                });
+              },
+              title: Text(e),
+            );
+          }).toList(),
+
+          SizedBox(height: 16),
+          Container(
+            margin: EdgeInsets.only(left: 20),
+            alignment: Alignment.topLeft,
+            child: Text(
+              "Selected date and Time",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+          SizedBox(height: 16),
+
+          Row(
+            children: [
+              Expanded(
+                child: ListTile(
+                  onTap: () async {
+                    final date = await showDatePicker(
+                      context: context,
+                      firstDate: DateTime(2000),
+                      lastDate: DateTime(2050),
+                      initialDate: DateTime.now(),
+                    );
+
+                    selectedDate = date ?? DateTime.now();
+                    setState(() {});
+                  },
+                  leading: Icon(Icons.calendar_month),
+                  title: Text(
+                    "${selectedDate.year}/${selectedDate.month}/${selectedDate.day}",
+                  ),
+                ),
+              ),
+              Expanded(
+                child: ListTile(
+                  onTap: () async {
+                    final time = await showTimePicker(
+                      context: context,
+                      initialTime: TimeOfDay.now(),
+                    );
+
+                    selectedTime = time!;
+                    setState(() {});
+                  },
+                  leading: Icon(Icons.data_usage_rounded),
+                  title: Text(
+                    "${selectedTime.hour}:${selectedTime.minute} ${selectedTime.period.name}",
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          SizedBox(height: 20),
           ElevatedButton(
             onPressed: () {
-              print("NAME: ${nameController.text}");
-              print("PHONE: ${phoneController.text}");
-            },
-            child: Text("GET DATA"),
-          ),
+              final name = nameController.text;
+              final phone = phoneController.text;
 
-          SwitchListTile(
-            value: isEnabled,
-            onChanged: (value) {
-              setState(() {
-                isEnabled = value;
-              });
-            },
-            title: Text("Enable Notification"),
-          ),
+              if (name.isEmpty || phone.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text("NAME OR PHONE is required")),
+                );
 
-          CheckboxListTile(
-            value: isChecked,
-            onChanged: (value) {
-              isChecked = value ?? false;
-              setState(() {});
-            },
-            title: Text("course one"),
-          ),
-
-          // Radio(
-          //   value: "Option 1",
-          //   groupValue: "Opttion 1",
-          //   enabled: true,
-          //   onChanged: (value) {},
-          //   autofocus: true,
-          // ),
-          // Radio(
-          //   value: "Option 2",
-          //   groupValue: "Opttion 2",
-
-          //   onChanged: (value) {},
-          //   autofocus: true,
-          // ),
-          ElevatedButton(
-            onPressed: () async {
-              // final date = await showDatePicker(
-              //   context: context,
-              //   initialDate: DateTime.now(),
-              //   firstDate: DateTime(2000),
-              //   lastDate: DateTime(2050),
-              // );
-
-              final time = await showTimePicker(
+                return;
+              }
+              showModalBottomSheet(
                 context: context,
-                initialTime: TimeOfDay.now(),
+                builder: (context) {
+                  return Container();
+                },
               );
-
-              print(time);
-              // ScaffoldMessenger.of(
-              //   context,
-              // ).showSnackBar(SnackBar(content: Text("This is snackbar")));
               // showDialog(
               //   context: context,
               //   builder: (context) {
               //     return AlertDialog(
               //       title: Text("Confirmation"),
-              //       content: Text("Are you sure to exit?"),
+              //       content: Text("Are you sure you wanna save?"),
               //       actions: [
-              //         TextButton(onPressed: () {}, child: Text("Yes")),
+              //         TextButton(
+              //           onPressed: () {
+              //             Navigator.pop(context);
+              //           },
+              //           child: Text("Yes"),
+              //         ),
 
               //         TextButton(
               //           onPressed: () {
@@ -127,7 +227,7 @@ class _LessonSixscreenState extends State<LessonSixscreen> {
               //   },
               // );
             },
-            child: Text("Show dailoge"),
+            child: Text("SUBMIT"),
           ),
         ],
       ),
