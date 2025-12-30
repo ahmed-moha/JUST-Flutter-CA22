@@ -1,7 +1,6 @@
 import 'package:ca_222/contact.dart';
 import 'package:ca_222/lesson%203/lesson_three_about.dart';
-import 'package:ca_222/lesson%20seven/lesson_seven_home.dart';
-import 'package:ca_222/lesson%20six/lesson_six.dart';
+import 'package:ca_222/lesson%208/home_eight.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -10,7 +9,7 @@ void main() {
     MaterialApp(
       initialRoute: '/',
       routes: {
-        '/': (context) => LessonSevenHome(),
+        '/': (context) => homeEightScreen(),
         '/about': (context) => lessonThreeAbout(),
         '/contact': (context) => Contact(),
       },
